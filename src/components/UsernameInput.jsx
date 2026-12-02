@@ -61,14 +61,20 @@ function UsernameInput({ onSubmit, error, excludeBGA: initialExcludeBGA }) {
             Generate Wrapped
           </button>
           <div class="bgstats">
-            If you use <b>BGStats</b> you will need to make sure your connection
-            to BGG is still working, many reports that it wasn't syncing. Click
-            the Cog in BGStats, then Under Syncing, Board Game Geek, make sure
-            you are logged in, then under Sync Settings, enable auto post, I
-            also recommend you anonymize locations and players if you value your
-            privacy as this will be public on bgg and therefore here as well.
-            Then go to your plays, click the small cog, at the bottom select all
-            unposted plays, then select share, post or update to BGG
+            <p>
+              If you use <b>BGStats</b> you will need to make sure your
+              connection to BGG is still working, many reports that it wasn't
+              syncing.
+            </p>
+            <p>
+              Click Plays, then the Cog and scroll down to the bottom, Press
+              "Select all unposted plays", then press the share "box with up
+              arrow" icon, then press "Post to BGG".
+            </p>
+            <p>
+              I also suggest you turn on Anonymous Locations and Players if you
+              value your privacy.
+            </p>
           </div>
         </form>
 
