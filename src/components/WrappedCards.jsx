@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./WrappedCards.css";
 import StatsCard from "./cards/StatsCard";
 import MostPlayedCard from "./cards/MostPlayedCard";
@@ -11,11 +11,12 @@ import CommunityCard from "./cards/CommunityCard";
 import SocialCard from "./cards/SocialCard";
 import CardFooter from "./cards/CardFooter";
 
-function WrappedCards({ username, data, onReset, onRefresh }) {
+function WrappedCards({ username, data }) {
   const [currentCard, setCurrentCard] = useState(0);
   const [uiVisible, setUiVisible] = useState(true);
   const [communityGames, setCommunityGames] = useState([]);
-  const [copySuccess, setCopySuccess] = useState(false);
+  const [shareFeedback, setShareFeedback] = useState("");
+  const touchStart = useRef(null);
 
   // Fetch community popular games
   useEffect(() => {
@@ -86,13 +87,32 @@ function WrappedCards({ username, data, onReset, onRefresh }) {
   };
 
   const handleShare = async () => {
+    const url = window.location.href;
+
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: "2026 BG Wrapped",
+          text: `Check out ${username}'s year in board games.`,
+          url,
+        });
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+
     try {
-      const url = window.location.href;
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Sharing and clipboard access are unavailable.");
+      }
       await navigator.clipboard.writeText(url);
-      setCopySuccess(true);
-      setTimeout(() => setCopySuccess(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy:", err);
+      setShareFeedback("Link copied");
+      window.setTimeout(() => setShareFeedback(""), 2200);
+    } catch (error) {
+      console.error("Failed to share or copy link:", error);
+      setShareFeedback("Unable to share");
+      window.setTimeout(() => setShareFeedback(""), 2200);
     }
   };
 
@@ -104,11 +124,33 @@ function WrappedCards({ username, data, onReset, onRefresh }) {
     setCurrentCard((prev) => (prev > 0 ? prev - 1 : prev));
   };
 
+  const handleTouchStart = (event) => {
+    if (event.target.closest("button, a, input")) return;
+    const touch = event.touches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (event) => {
+    if (!touchStart.current) return;
+
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - touchStart.current.x;
+    const deltaY = touch.clientY - touchStart.current.y;
+    touchStart.current = null;
+
+    if (Math.abs(deltaX) < 56 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) {
+      return;
+    }
+
+    if (deltaX < 0) handleNext();
+    else handlePrev();
+  };
+
   const CurrentCardComponent = cards[currentCard].component;
   const totalCards = cards.length;
 
   return (
-    <div className="wrapped-container">
+    <div className={`wrapped-container ${uiVisible ? "" : "ui-hidden"}`}>
       {/* Progress indicators at top */}
       {uiVisible && (
         <div className="story-progress">
@@ -123,59 +165,15 @@ function WrappedCards({ username, data, onReset, onRefresh }) {
         </div>
       )}
 
-      {/* Top header with username and close button */}
-      {uiVisible && (
-        <div className="story-header">
-          <button className="close-button" onClick={onReset} title="New User">
-            ✕
-          </button>
-        </div>
-      )}
-
       {/* Main card viewer */}
-      <div className="card-viewer">
-        {/* Navigation buttons */}
-        {uiVisible && (
-          <button
-            className="nav-button nav-button-left"
-            onClick={handlePrev}
-            disabled={currentCard === 0}
-            aria-label="Previous card"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-          </button>
-        )}
-        {uiVisible && (
-          <button
-            className="nav-button nav-button-right"
-            onClick={handleNext}
-            disabled={currentCard >= totalCards - 1}
-            aria-label="Next card"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
-        )}
-
+      <div
+        className="card-viewer"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         <div className="card-wrapper" id={`card-${currentCard}`}>
           <CurrentCardComponent
+            key={cards[currentCard].id}
             username={username}
             {...cards[currentCard].props}
           />
@@ -188,7 +186,25 @@ function WrappedCards({ username, data, onReset, onRefresh }) {
           <div className="story-actions">
             <button
               type="button"
-              className="story-action-button"
+              className="nav-button nav-button-left"
+              onClick={handlePrev}
+              disabled={currentCard === 0}
+              aria-label="Previous card"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="story-action-button share-action-button"
               onClick={handleShare}
               title="Share Link"
             >
@@ -206,7 +222,7 @@ function WrappedCards({ username, data, onReset, onRefresh }) {
                 <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
                 <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
               </svg>
-              <span>{copySuccess ? "Copied!" : "Share"}</span>
+              <span aria-live="polite">{shareFeedback || "Share"}</span>
             </button>
             <button
               type="button"
@@ -227,28 +243,49 @@ function WrappedCards({ username, data, onReset, onRefresh }) {
               </svg>
               <span>Hide UI</span>
             </button>
+            <button
+              type="button"
+              className="nav-button nav-button-right"
+              onClick={handleNext}
+              disabled={currentCard >= totalCards - 1}
+              aria-label="Next card"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
           </div>
         </div>
       )}
       {!uiVisible && (
-        <button
-          type="button"
-          className="show-ui-button"
-          onClick={handleToggleUI}
-          title="Show UI"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
+        <div className="controls-wrapper controls-hidden">
+          <button
+            type="button"
+            className="show-ui-button"
+            onClick={handleToggleUI}
+            title="Show UI"
+            aria-label="Show controls"
           >
-            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
-            <line x1="1" y1="1" x2="23" y2="23" />
-          </svg>
-        </button>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
       )}
     </div>
   );

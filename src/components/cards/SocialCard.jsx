@@ -8,7 +8,7 @@ function SocialCard() {
       <CardWatermark />
       <div className="card-content social-card-content">
         <div className="card-header">
-          <h2 className="year-label">✨ 2026 BG Wrapped ✨</h2>
+          <h2 className="year-label">2026 BG Wrapped</h2>
           <h1 className="card-title">Let&apos;s Stay Connected</h1>
           <p className="username">Follow along for more board games</p>
         </div>

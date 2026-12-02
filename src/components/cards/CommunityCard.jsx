@@ -28,8 +28,8 @@ function CommunityCard({ games }) {
       <CardWatermark />
       <div className="card-content">
         <div className="card-header">
-          <h2 className="year-label">✨ 2026 BG Wrapped ✨</h2>
-          <h1 className="card-title">🌍 Global Stats 🌍</h1>
+          <h2 className="year-label">2026 BG Wrapped</h2>
+          <h1 className="card-title">Global Stats</h1>
           <p className="username">Top Plays from the Community</p>
         </div>
         <div className="games-showcase">

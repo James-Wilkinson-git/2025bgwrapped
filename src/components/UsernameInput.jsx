@@ -17,7 +17,7 @@ function UsernameInput({ onSubmit, error, excludeBGA: initialExcludeBGA }) {
   return (
     <div className="username-input-container">
       <div className="username-input-card">
-        <h1 className="title">🎲 2026 BG Wrapped</h1>
+        <h1 className="title">2026 BG Wrapped</h1>
         <p className="subtitle">See your year in board games</p>
 
         <form onSubmit={handleSubmit} className="input-form">
@@ -60,7 +60,7 @@ function UsernameInput({ onSubmit, error, excludeBGA: initialExcludeBGA }) {
           <button type="submit" className="submit-button">
             Generate Wrapped
           </button>
-          <div class="bgstats">
+          <div className="bgstats">
             <p>
               If you use <b>BGStats</b> you will need to make sure your
               connection to BGG is still working, many reports that it wasn't

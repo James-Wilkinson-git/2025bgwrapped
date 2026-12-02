@@ -154,14 +154,6 @@ function WrappedPage() {
     }
   };
 
-  const handleReset = () => {
-    setUsername("");
-    setData(null);
-    setError("");
-    setLoading(false);
-    navigate("/");
-  };
-
   // Helper to check if stats are truly empty
   function isStatsEmpty(stats, mostPlayed) {
     if (!stats || !mostPlayed) return true;
@@ -176,7 +168,7 @@ function WrappedPage() {
       {loading ? (
         <div className="username-input-container">
           <div className="username-input-card">
-            <h1 className="title">🎲 2026 BG Wrapped</h1>
+            <h1 className="title">2026 BG Wrapped</h1>
             <p className="subtitle">See your year in board games</p>
             <div className="loading-container">
               <div className="spinner"></div>
@@ -203,7 +195,7 @@ function WrappedPage() {
           <button onClick={() => handleFetchData(username)}>Retry</button>
         </div>
       ) : (
-        <WrappedCards username={username} data={data} onReset={handleReset} />
+        <WrappedCards username={username} data={data} />
       )}
     </div>
   );
