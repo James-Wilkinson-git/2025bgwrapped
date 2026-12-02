@@ -23,7 +23,7 @@ function MostPlayedCard({ username, games }) {
   };
 
   return (
-    <div className="wrapped-card gradient-blue">
+    <div className="wrapped-card">
       <CardWatermark />
       <div className="card-content">
         <div className="card-header">

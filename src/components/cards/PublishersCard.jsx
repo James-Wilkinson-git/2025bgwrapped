@@ -6,7 +6,7 @@ function PublishersCard({ username, publishers }) {
   const topPublishers = publishers.slice(0, 8);
 
   return (
-    <div className="wrapped-card gradient-pink">
+    <div className="wrapped-card">
       <CardWatermark />
       <div className="card-content">
         <div className="card-header">

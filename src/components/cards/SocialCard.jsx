@@ -4,7 +4,7 @@ import CardWatermark from "./CardWatermark";
 
 function SocialCard() {
   return (
-    <div className="wrapped-card gradient-pink">
+    <div className="wrapped-card">
       <CardWatermark />
       <div className="card-content social-card-content">
         <div className="card-header">

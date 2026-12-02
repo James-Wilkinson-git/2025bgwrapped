@@ -6,7 +6,7 @@ function MechanicsCard({ username, mechanics }) {
   const topMechanics = mechanics.slice(0, 8);
 
   return (
-    <div className="wrapped-card gradient-green">
+    <div className="wrapped-card">
       <CardWatermark />
       <div className="card-content">
         <div className="card-header">

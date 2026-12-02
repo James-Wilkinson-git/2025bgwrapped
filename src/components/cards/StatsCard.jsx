@@ -4,7 +4,7 @@ import CardWatermark from "./CardWatermark";
 
 function StatsCard({ username, stats }) {
   return (
-    <div className="wrapped-card gradient-purple">
+    <div className="wrapped-card">
       <CardWatermark />
       <div className="card-content">
         <div className="card-header">

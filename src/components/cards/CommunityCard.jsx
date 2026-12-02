@@ -24,7 +24,7 @@ function CommunityCard({ games }) {
   };
 
   return (
-    <div className="wrapped-card gradient-purple">
+    <div className="wrapped-card">
       <CardWatermark />
       <div className="card-content">
         <div className="card-header">
