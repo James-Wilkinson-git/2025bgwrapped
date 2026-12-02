@@ -8,6 +8,7 @@ import PublishersCard from "./cards/PublishersCard";
 import DesignersCard from "./cards/DesignersCard";
 import ArtistsCard from "./cards/ArtistsCard";
 import CommunityCard from "./cards/CommunityCard";
+import SocialCard from "./cards/SocialCard";
 import CardFooter from "./cards/CardFooter";
 
 function WrappedCards({ username, data, onReset, onRefresh }) {
@@ -73,6 +74,11 @@ function WrappedCards({ username, data, onReset, onRefresh }) {
           },
         ]
       : []),
+    {
+      id: "social",
+      component: SocialCard,
+      props: {},
+    },
   ];
 
   const handleToggleUI = () => {

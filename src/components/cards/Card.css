@@ -597,3 +597,67 @@
   background: #e0e0f7;
   border-color: #a1a1d1;
 }
+
+.social-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  width: min(100%, 360px);
+  margin: 1.2em auto 0;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 0.9em 1em;
+  background: rgba(255, 255, 255, 0.82);
+  color: #1a1a2e;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+  text-decoration: none;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.social-link:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-3px);
+}
+
+.social-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(26, 26, 46, 0.08);
+  font-size: 1.8em;
+}
+
+.social-link strong,
+.social-link small {
+  display: block;
+  text-align: left;
+}
+
+.social-link strong {
+  font-size: 1.35em;
+  line-height: 1.1;
+}
+
+.social-link small {
+  margin-top: 0.25em;
+  color: #3a3a4e;
+  font-size: 1em;
+  font-weight: 700;
+}
