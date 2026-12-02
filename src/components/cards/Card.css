@@ -383,6 +383,21 @@
 .game-card:nth-child(5) {
   animation-delay: 0.5s;
 }
+.game-card:nth-child(6) {
+  animation-delay: 0.6s;
+}
+.game-card:nth-child(7) {
+  animation-delay: 0.7s;
+}
+.game-card:nth-child(8) {
+  animation-delay: 0.8s;
+}
+.game-card:nth-child(9) {
+  animation-delay: 0.9s;
+}
+.game-card:nth-child(10) {
+  animation-delay: 1s;
+}
 
 .game-card-rank {
   position: absolute;

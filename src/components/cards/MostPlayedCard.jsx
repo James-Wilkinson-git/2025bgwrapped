@@ -3,7 +3,7 @@ import CardFooter from "./CardFooter";
 import CardWatermark from "./CardWatermark";
 
 function MostPlayedCard({ username, games }) {
-  const topGames = games.slice(0, 5);
+  const topGames = games.slice(0, 10);
 
   const fallbackImage =
     'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70"><rect width="70" height="70" fill="%23667eea"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="14" fill="white" font-weight="bold">BGG</text></svg>';
