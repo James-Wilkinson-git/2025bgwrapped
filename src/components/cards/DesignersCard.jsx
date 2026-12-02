@@ -17,8 +17,10 @@ function DesignersCard({ username, designers }) {
 
         <div className="tags-container">
           <div key="designer-header" className="tag-item">
-            <span className="tag-text">Designer</span>
-            <span className="tag-count"># of Plays</span>
+            <div className="tag-header-content">
+              <span className="tag-text">Designer</span>
+              <span className="tag-count"># of Plays</span>
+            </div>
           </div>
           {topDesigners.map((item, index) => (
             <div key={index} className="tag-item">

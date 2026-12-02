@@ -17,8 +17,10 @@ function CategoriesCard({ username, categories }) {
 
         <div className="tags-container">
           <div key="category-header" className="tag-item">
-            <span className="tag-text">Category</span>
-            <span className="tag-count"># of Plays</span>
+            <div className="tag-header-content">
+              <span className="tag-text">Category</span>
+              <span className="tag-count"># of Plays</span>
+            </div>
           </div>
           {topCategories.map((item, index) => (
             <div key={index} className="tag-item">

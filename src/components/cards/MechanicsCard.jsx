@@ -17,8 +17,10 @@ function MechanicsCard({ username, mechanics }) {
 
         <div className="tags-container">
           <div key="mechanic-header" className="tag-item">
-            <span className="tag-text">Mechanic</span>
-            <span className="tag-count"># of Plays</span>
+            <div className="tag-header-content">
+              <span className="tag-text">Mechanic</span>
+              <span className="tag-count"># of Plays</span>
+            </div>
           </div>
           {topMechanics.map((item, index) => (
             <div key={index} className="tag-item">

@@ -17,8 +17,10 @@ function PublishersCard({ username, publishers }) {
 
         <div className="tags-container">
           <div key="publisher-header" className="tag-item">
-            <span className="tag-text">Publisher</span>
-            <span className="tag-count"># of Plays</span>
+            <div className="tag-header-content">
+              <span className="tag-text">Publisher</span>
+              <span className="tag-count"># of Plays</span>
+            </div>
           </div>
           {topPublishers.map((item, index) => (
             <div key={index} className="tag-item">
