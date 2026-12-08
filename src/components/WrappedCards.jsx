@@ -25,8 +25,14 @@ function WrappedCards({ username, data }) {
         const response = await fetch(
           "https://bgg-app-backend-1.onrender.com/api/analytics/popular-games"
         );
+        if (!response.ok) {
+          throw new Error(`Community games request failed (${response.status})`);
+        }
         const result = await response.json();
-        setCommunityGames(result.popularGames || []);
+        if (!Array.isArray(result.popularGames)) {
+          throw new Error("Community games response did not contain a ranked list");
+        }
+        setCommunityGames(result.popularGames);
       } catch (error) {
         console.error("Failed to fetch community games:", error);
       }
@@ -71,7 +77,7 @@ function WrappedCards({ username, data }) {
           {
             id: "community",
             component: CommunityCard,
-            props: { games: communityGames },
+            props: { rankedGames: communityGames },
           },
         ]
       : []),

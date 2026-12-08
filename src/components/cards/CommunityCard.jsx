@@ -3,24 +3,10 @@ import "./Card.css";
 import CardFooter from "./CardFooter";
 import CardWatermark from "./CardWatermark";
 
-const getCount = (value) => {
-  const count = Number(value);
-  return Number.isFinite(count) ? Math.max(count, 0) : 0;
-};
-
-const getPopularityScore = (game) =>
-  Math.log1p(getCount(game.playCount)) * Math.log1p(getCount(game.playerCount));
-
-function CommunityCard({ games }) {
-  if (!games || games.length === 0) {
+function CommunityCard({ rankedGames }) {
+  if (!rankedGames || rankedGames.length === 0) {
     return null;
   }
-
-  const rankedGames = [...games].sort((a, b) => {
-    const scoreDifference = getPopularityScore(b) - getPopularityScore(a);
-    if (scoreDifference !== 0) return scoreDifference;
-    return getCount(b.playerCount) - getCount(a.playerCount);
-  });
 
   const fallbackImage =
     'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70"><rect width="70" height="70" fill="%23f093fb"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="14" fill="white" font-weight="bold">BGG</text></svg>';
