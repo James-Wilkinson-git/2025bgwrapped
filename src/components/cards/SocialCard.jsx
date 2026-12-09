@@ -1,11 +1,9 @@
 import "./Card.css";
 import CardFooter from "./CardFooter";
-import CardWatermark from "./CardWatermark";
 
 function SocialCard() {
   return (
     <div className="wrapped-card">
-      <CardWatermark />
       <div className="card-content social-card-content">
         <div className="card-header">
           <h2 className="year-label">2026 BG Wrapped</h2>

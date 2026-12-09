@@ -1,0 +1,170 @@
+.share-card-content {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 0.6em;
+}
+
+.share-card .card-header {
+  flex: 0 0 auto;
+}
+
+.share-card .year-label {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: none;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.share-card-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6em;
+  margin: 0 0 0.4em;
+}
+
+.share-card-stat {
+  padding: 0.65em;
+  border-radius: 14px;
+}
+
+.share-card-stat .stat-value {
+  font-size: clamp(2em, 8vw, 3.4em);
+}
+
+.share-card-stat .stat-label {
+  font-size: 0.82em;
+}
+
+.share-card-games {
+  flex: 0 0 auto;
+}
+
+.share-card-section-title {
+  margin: 0 0 0.45em;
+  color: #f4f3f8;
+  font-size: 1.05em;
+  font-weight: 800;
+}
+
+.share-card-game-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5em;
+}
+
+.share-card-game {
+  min-width: 0;
+  min-height: 60px;
+  flex: 0 0 60px;
+}
+
+.share-card-game .game-card-image-wrapper {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 60px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.share-card-game .game-card-image {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.share-card-game .game-card-content {
+  padding: 0.4em 3em 0.4em 0.55em;
+}
+
+.share-card-game .game-card-name {
+  font-size: 0.95em;
+}
+
+.share-card-game .game-card-plays {
+  font-size: 0.8em;
+}
+
+.share-card-rankings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5em;
+  margin-top: 0.3em;
+}
+
+.share-card-ranking {
+  min-width: 0;
+  padding: 0.6em;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.share-card-ranking-title {
+  margin: 0 0 0.45em;
+  color: #d7ceff;
+  font-size: 0.9em;
+  font-weight: 800;
+}
+
+.share-card-ranking-list {
+  display: grid;
+  gap: 0.25em;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.share-card-ranking-item {
+  display: grid;
+  grid-template-columns: 1.8em minmax(0, 1fr);
+  gap: 0.35em;
+  min-width: 0;
+  color: #ecebf2;
+  font-size: 0.78em;
+  line-height: 1.25;
+}
+
+.share-card-ranking-item > :first-child {
+  color: #c4b5fd;
+  font-weight: 850;
+}
+
+.share-card-ranking-item > :last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.share-card .card-footer {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .share-card-content {
+    gap: 0.45em;
+  }
+
+  .share-card-game-list {
+    gap: 0.35em;
+  }
+
+  .share-card-game {
+    min-height: 54px;
+    flex-basis: 54px;
+  }
+
+  .share-card-game .game-card-image-wrapper {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+  }
+
+  .share-card-rankings {
+    gap: 0.35em;
+  }
+
+  .share-card-ranking {
+    padding: 0.45em;
+  }
+}

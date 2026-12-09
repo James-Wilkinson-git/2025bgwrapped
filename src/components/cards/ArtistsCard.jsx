@@ -1,14 +1,13 @@
 import "./Card.css";
 import CardFooter from "./CardFooter";
-import CardWatermark from "./CardWatermark";
 import RankingInfo from "./RankingInfo";
+import RankedList from "./RankedList";
 
 function ArtistsCard({ username, artists }) {
   const topArtists = artists.slice(0, 8);
 
   return (
     <div className="wrapped-card">
-      <CardWatermark />
       <div className="card-content">
         <div className="card-header">
           <h2 className="year-label">2026 BG Wrapped</h2>
@@ -23,22 +22,15 @@ function ArtistsCard({ username, artists }) {
           <p className="username">{username}</p>
         </div>
 
-        <div className="tags-container">
-          <div key="artist-header" className="tag-item">
-            <div className="tag-header-content">
-              <span className="tag-text">Artist</span>
-              <span className="tag-count"># Games</span>
-              <span className="tag-count"># Plays</span>
-            </div>
-          </div>
-          {topArtists.map((item, index) => (
-            <div key={index} className="tag-item">
-              <span className="tag-text">{item.artist}</span>
-              <span className="tag-count">{item.gameCount}</span>
-              <span className="tag-count">{item.count}</span>
-            </div>
-          ))}
-        </div>
+        <RankedList
+          label="Artist"
+          items={topArtists}
+          nameKey="artist"
+          columns={[
+            { key: "gameCount", label: "Games" },
+            { key: "count", label: "Plays" },
+          ]}
+        />
       </div>
       <CardFooter />
     </div>

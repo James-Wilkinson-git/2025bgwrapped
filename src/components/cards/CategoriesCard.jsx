@@ -1,13 +1,12 @@
 import "./Card.css";
 import CardFooter from "./CardFooter";
-import CardWatermark from "./CardWatermark";
+import RankedList from "./RankedList";
 
 function CategoriesCard({ username, categories }) {
   const topCategories = categories.slice(0, 8);
 
   return (
     <div className="wrapped-card">
-      <CardWatermark />
       <div className="card-content">
         <div className="card-header">
           <h2 className="year-label">2026 BG Wrapped</h2>
@@ -15,20 +14,12 @@ function CategoriesCard({ username, categories }) {
           <p className="username">{username}</p>
         </div>
 
-        <div className="tags-container">
-          <div key="category-header" className="tag-item">
-            <div className="tag-header-content">
-              <span className="tag-text">Category</span>
-              <span className="tag-count"># of Plays</span>
-            </div>
-          </div>
-          {topCategories.map((item, index) => (
-            <div key={index} className="tag-item">
-              <span className="tag-text">{item.category}</span>
-              <span className="tag-count">{item.count}</span>
-            </div>
-          ))}
-        </div>
+        <RankedList
+          label="Theme"
+          items={topCategories}
+          nameKey="category"
+          columns={[{ key: "count", label: "Plays" }]}
+        />
       </div>
       <CardFooter />
     </div>

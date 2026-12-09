@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { toPng } from "html-to-image";
 import "./WrappedCards.css";
 import StatsCard from "./cards/StatsCard";
 import MostPlayedCard from "./cards/MostPlayedCard";
@@ -9,14 +10,19 @@ import DesignersCard from "./cards/DesignersCard";
 import ArtistsCard from "./cards/ArtistsCard";
 import CommunityCard from "./cards/CommunityCard";
 import SocialCard from "./cards/SocialCard";
-import CardFooter from "./cards/CardFooter";
+import SharePoster, {
+  SHARE_POSTER_HEIGHT,
+  SHARE_POSTER_WIDTH,
+} from "./cards/SharePoster";
 
 function WrappedCards({ username, data }) {
   const [currentCard, setCurrentCard] = useState(0);
   const [uiVisible, setUiVisible] = useState(true);
   const [communityGames, setCommunityGames] = useState([]);
   const [shareFeedback, setShareFeedback] = useState("");
+  const [shareRequested, setShareRequested] = useState(false);
   const touchStart = useRef(null);
+  const sharePosterRef = useRef(null);
 
   // Fetch community popular games
   useEffect(() => {
@@ -82,45 +88,82 @@ function WrappedCards({ username, data }) {
         ]
       : []),
     {
+      id: "share",
+      component: SharePoster,
+      props: {
+        posterRef: sharePosterRef,
+        totalPlays: data.stats.totalPlays,
+        uniqueGames: data.stats.uniqueGames,
+        games: data.mostPlayed.mostPlayed || [],
+        designers: data.mostPlayed.topDesigners || [],
+        artists: data.mostPlayed.topArtists || [],
+        mechanics: data.mostPlayed.topMechanics || [],
+      },
+    },
+    {
       id: "social",
       component: SocialCard,
       props: {},
     },
   ];
+  const shareCardIndex = cards.findIndex((card) => card.id === "share");
 
   const handleToggleUI = () => {
     setUiVisible(!uiVisible);
   };
 
-  const handleShare = async () => {
-    const url = window.location.href;
-
-    if (typeof navigator.share === "function") {
-      try {
-        await navigator.share({
-          title: "2026 BG Wrapped",
-          text: `Check out ${username}'s year in board games.`,
-          url,
-        });
-        return;
-      } catch (error) {
-        if (error.name === "AbortError") return;
-      }
-    }
-
-    try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error("Sharing and clipboard access are unavailable.");
-      }
-      await navigator.clipboard.writeText(url);
-      setShareFeedback("Link copied");
-      window.setTimeout(() => setShareFeedback(""), 2200);
-    } catch (error) {
-      console.error("Failed to share or copy link:", error);
-      setShareFeedback("Unable to share");
-      window.setTimeout(() => setShareFeedback(""), 2200);
-    }
+  const handleShare = () => {
+    setShareFeedback("Creating PNG...");
+    setShareRequested(true);
   };
+
+  useEffect(() => {
+    if (!shareRequested) return;
+    if (currentCard !== shareCardIndex) {
+      setCurrentCard(shareCardIndex);
+      return;
+    }
+
+    const saveShareCard = async () => {
+      const poster = sharePosterRef.current;
+      try {
+        if (!poster) {
+          throw new Error("The share card isn't ready yet.");
+        }
+        const app = poster.closest(".app");
+        if (!app) {
+          throw new Error("The app background isn't available for export.");
+        }
+        const appBackground = getComputedStyle(app).background;
+        const exportScale = 2;
+        const imageUrl = await toPng(poster, {
+          width: SHARE_POSTER_WIDTH / exportScale,
+          height: SHARE_POSTER_HEIGHT / exportScale,
+          pixelRatio: exportScale,
+          fontEmbedCSS: "",
+          style: { background: appBackground },
+        });
+        const link = document.createElement("a");
+        const safeUsername =
+          username.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "player";
+        link.download = `${safeUsername}-2026-bg-wrapped.png`;
+        link.href = imageUrl;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setShareFeedback("PNG saved");
+        window.setTimeout(() => setShareFeedback(""), 2200);
+      } catch (error) {
+        console.error("Failed to create the BG Wrapped PNG:", error);
+        setShareFeedback("Unable to save PNG");
+        window.setTimeout(() => setShareFeedback(""), 2200);
+      } finally {
+        setShareRequested(false);
+      }
+    };
+
+    saveShareCard();
+  }, [shareRequested, currentCard, shareCardIndex, username]);
 
   const handleNext = () => {
     setCurrentCard((prev) => (prev < cards.length - 1 ? prev + 1 : prev));
@@ -212,7 +255,8 @@ function WrappedCards({ username, data }) {
               type="button"
               className="story-action-button share-action-button"
               onClick={handleShare}
-              title="Share Link"
+              disabled={shareRequested}
+              title="Save 1920 by 1080 PNG"
             >
               <svg
                 width="24"

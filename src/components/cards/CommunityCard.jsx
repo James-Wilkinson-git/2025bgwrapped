@@ -1,7 +1,6 @@
 import React from "react";
 import "./Card.css";
 import CardFooter from "./CardFooter";
-import CardWatermark from "./CardWatermark";
 import RankingInfo from "./RankingInfo";
 
 function CommunityCard({ rankedGames }) {
@@ -26,7 +25,6 @@ function CommunityCard({ rankedGames }) {
 
   return (
     <div className="wrapped-card">
-      <CardWatermark />
       <div className="card-content">
         <div className="card-header">
           <h2 className="year-label">2026 BG Wrapped</h2>

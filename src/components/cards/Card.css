@@ -117,7 +117,9 @@
   line-height: 1.1;
   margin-bottom: 0.5em;
   text-align: center;
-  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4), 0 1px 6px rgba(0, 0, 0, 0.3);
+  text-shadow:
+    0 3px 15px rgba(0, 0, 0, 0.4),
+    0 1px 6px rgba(0, 0, 0, 0.3);
   letter-spacing: -0.02em;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
   animation: titleAppear 1s ease-out;
@@ -125,8 +127,9 @@
 
 .card-title-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: left;
   gap: 0.55em;
   margin-bottom: 0.5em;
 }
@@ -136,9 +139,7 @@
 }
 
 .ranking-info {
-  position: relative;
-  display: inline-flex;
-  flex: 0 0 auto;
+  display: contents;
 }
 
 .ranking-info-button {
@@ -165,30 +166,26 @@
   outline-offset: 3px;
 }
 
-.ranking-info-tooltip {
-  position: absolute;
-  z-index: 5;
-  top: calc(100% + 0.65em);
-  right: 0;
-  width: min(290px, 75vw);
-  padding: 0.8em 1em;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 12px;
-  background: #242238;
-  color: #fff;
-  font-size: 0.9em;
-  font-weight: 500;
-  line-height: 1.5;
-  text-align: left;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s ease;
+.ranking-info-button[aria-expanded="true"] {
+  background: rgba(196, 181, 253, 0.32);
 }
 
-.ranking-info:hover .ranking-info-tooltip,
-.ranking-info:focus-within .ranking-info-tooltip {
-  opacity: 1;
+.ranking-info-tooltip {
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  width: min(620px, calc(100vw - 64px));
+  max-width: 100%;
+  margin: 0.25em auto 0;
+  padding: 1em 1.15em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: #11101a;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.55;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 @keyframes titleAppear {
@@ -577,7 +574,9 @@
   padding: 0.5em 1.2em;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   cursor: pointer;
-  transition: background 0.2s, border 0.2s;
+  transition:
+    background 0.2s,
+    border 0.2s;
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
@@ -935,9 +934,7 @@
 
 @media (max-width: 480px) {
   .wrapped-card {
-    padding:
-      max(56px, calc(env(safe-area-inset-top) + 42px))
-      16px
+    padding: max(56px, calc(env(safe-area-inset-top) + 42px)) 16px
       max(100px, calc(env(safe-area-inset-bottom) + 76px));
   }
 
@@ -1090,14 +1087,11 @@
     animation: accessible-fade 320ms ease-out both !important;
     animation-delay: 0ms !important;
   }
-
 }
 
 @media (max-width: 480px) {
   .wrapped-card {
-    padding:
-      max(34px, calc(env(safe-area-inset-top) + 22px))
-      16px
+    padding: max(34px, calc(env(safe-area-inset-top) + 22px)) 16px
       max(18px, calc(env(safe-area-inset-bottom) + 12px));
   }
 }
@@ -1364,7 +1358,6 @@
     animation: accessible-fade 520ms ease-out both !important;
     animation-delay: 0ms !important;
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1411,4 +1404,75 @@
   .wrapped-card .card-content > .games-showcase > .game-card:nth-child(10) {
     animation-delay: 1000ms !important;
   }
+}
+
+.ranked-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  margin: 1em 0;
+}
+
+.ranked-list-header,
+.ranked-list-row {
+  display: grid;
+  grid-template-columns: 2.8em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75em;
+}
+
+.ranked-list-header {
+  padding: 0.2em 0.8em;
+  color: #a5a7b3;
+  font-size: 0.76em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ranked-list-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ranked-list-row {
+  min-height: 46px;
+  padding: 0.5em 0.8em;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #ecebf2;
+  font-size: 1em;
+  font-weight: 650;
+}
+
+.ranked-list-position {
+  color: #c4b5fd;
+  font-size: 0.86em;
+  font-weight: 850;
+  text-align: center;
+}
+
+.ranked-list-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ranked-list-metrics {
+  display: grid;
+  align-items: center;
+  gap: 0.55em;
+  text-align: right;
+}
+
+.ranked-list-value {
+  color: #d7ceff;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
 }

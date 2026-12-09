@@ -1,6 +1,5 @@
 import "./Card.css";
 import CardFooter from "./CardFooter";
-import CardWatermark from "./CardWatermark";
 
 function MostPlayedCard({ username, games }) {
   const topGames = games.slice(0, 10);
@@ -24,7 +23,6 @@ function MostPlayedCard({ username, games }) {
 
   return (
     <div className="wrapped-card">
-      <CardWatermark />
       <div className="card-content">
         <div className="card-header">
           <h2 className="year-label">2026 BG Wrapped</h2>
