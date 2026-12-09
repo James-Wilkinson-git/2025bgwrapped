@@ -168,3 +168,65 @@
     padding: 0.45em;
   }
 }
+
+.share-poster-export-container {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.share-card.share-poster-export {
+  width: 100%;
+  height: 100%;
+  padding: 34px 28px 22px !important;
+  font-size: 14px !important;
+  animation: none !important;
+}
+
+.share-poster-export .card-content,
+.share-poster-export .card-content *,
+.share-poster-export .card-footer,
+.share-poster-export .card-footer * {
+  animation: none !important;
+}
+
+.share-poster-export .card-title {
+  font-size: 43.2px !important;
+}
+
+.share-poster-export .share-card-stat {
+  padding: 1.5em;
+}
+
+.share-poster-export .share-card-stat .stat-value {
+  font-size: 43.2px;
+}
+
+.share-poster-export .share-card-content {
+  gap: 0.6em;
+}
+
+.share-poster-export .share-card-game-list {
+  gap: 0.5em;
+}
+
+.share-poster-export .share-card-game {
+  min-height: 60px;
+  flex-basis: 60px;
+}
+
+.share-poster-export .share-card-game .game-card-image-wrapper {
+  width: 60px;
+  height: 60px;
+  flex-basis: 60px;
+}
+
+.share-poster-export .share-card-rankings {
+  gap: 0.5em;
+}
+
+.share-poster-export .share-card-ranking {
+  padding: 0.6em;
+}

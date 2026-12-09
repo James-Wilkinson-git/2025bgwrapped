@@ -133,13 +133,26 @@ function WrappedCards({ username, data }) {
       }
       const appBackground = getComputedStyle(app).background;
       const exportScale = 2;
-      const imageUrl = await toPng(poster, {
-        width: SHARE_POSTER_WIDTH / exportScale,
-        height: SHARE_POSTER_HEIGHT / exportScale,
-        pixelRatio: exportScale,
-        fontEmbedCSS: "",
-        style: { background: appBackground },
-      });
+      const exportContainer = document.createElement("div");
+      exportContainer.className = "share-poster-export-container";
+      exportContainer.style.width = `${SHARE_POSTER_WIDTH / exportScale}px`;
+      exportContainer.style.height = `${SHARE_POSTER_HEIGHT / exportScale}px`;
+      const exportPoster = poster.cloneNode(true);
+      exportPoster.classList.add("share-poster-export");
+      exportContainer.appendChild(exportPoster);
+      document.body.appendChild(exportContainer);
+      let imageUrl;
+      try {
+        imageUrl = await toPng(exportPoster, {
+          width: SHARE_POSTER_WIDTH / exportScale,
+          height: SHARE_POSTER_HEIGHT / exportScale,
+          pixelRatio: exportScale,
+          fontEmbedCSS: "",
+          style: { background: appBackground },
+        });
+      } finally {
+        exportContainer.remove();
+      }
       imageBlob = await (await fetch(imageUrl)).blob();
 
       const safeUsername =
