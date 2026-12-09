@@ -20,7 +20,7 @@ function WrappedCards({ username, data }) {
   const [uiVisible, setUiVisible] = useState(true);
   const [communityGames, setCommunityGames] = useState([]);
   const [shareFeedback, setShareFeedback] = useState("");
-  const [shareRequested, setShareRequested] = useState(false);
+  const [shareInProgress, setShareInProgress] = useState(false);
   const touchStart = useRef(null);
   const sharePosterRef = useRef(null);
 
@@ -112,58 +112,104 @@ function WrappedCards({ username, data }) {
     setUiVisible(!uiVisible);
   };
 
-  const handleShare = () => {
-    setShareFeedback("Creating PNG...");
-    setShareRequested(true);
-  };
+  const handleShare = async () => {
+    setShareInProgress(true);
+    setShareFeedback("Creating image...");
 
-  useEffect(() => {
-    if (!shareRequested) return;
-    if (currentCard !== shareCardIndex) {
-      setCurrentCard(shareCardIndex);
-      return;
-    }
+    let imageBlob;
+    let imageFile;
+    let copied = false;
+    let shared = false;
+    let clipboardError;
 
-    const saveShareCard = async () => {
+    try {
       const poster = sharePosterRef.current;
-      try {
-        if (!poster) {
-          throw new Error("The share card isn't ready yet.");
-        }
-        const app = poster.closest(".app");
-        if (!app) {
-          throw new Error("The app background isn't available for export.");
-        }
-        const appBackground = getComputedStyle(app).background;
-        const exportScale = 2;
-        const imageUrl = await toPng(poster, {
-          width: SHARE_POSTER_WIDTH / exportScale,
-          height: SHARE_POSTER_HEIGHT / exportScale,
-          pixelRatio: exportScale,
-          fontEmbedCSS: "",
-          style: { background: appBackground },
-        });
-        const link = document.createElement("a");
-        const safeUsername =
-          username.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "player";
-        link.download = `${safeUsername}-2026-bg-wrapped.png`;
-        link.href = imageUrl;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setShareFeedback("PNG saved");
-        window.setTimeout(() => setShareFeedback(""), 2200);
-      } catch (error) {
-        console.error("Failed to create the BG Wrapped PNG:", error);
-        setShareFeedback("Unable to save PNG");
-        window.setTimeout(() => setShareFeedback(""), 2200);
-      } finally {
-        setShareRequested(false);
+      if (!poster) {
+        throw new Error("The share card isn't ready yet.");
       }
-    };
+      const app = poster.closest(".app");
+      if (!app) {
+        throw new Error("The app background isn't available for export.");
+      }
+      const appBackground = getComputedStyle(app).background;
+      const exportScale = 2;
+      const imageUrl = await toPng(poster, {
+        width: SHARE_POSTER_WIDTH / exportScale,
+        height: SHARE_POSTER_HEIGHT / exportScale,
+        pixelRatio: exportScale,
+        fontEmbedCSS: "",
+        style: { background: appBackground },
+      });
+      imageBlob = await (await fetch(imageUrl)).blob();
 
-    saveShareCard();
-  }, [shareRequested, currentCard, shareCardIndex, username]);
+      const safeUsername =
+        username.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "player";
+      imageFile = new File([imageBlob], `${safeUsername}-2026-bg-wrapped.png`, {
+        type: imageBlob.type,
+      });
+
+      if (
+        navigator.clipboard?.write &&
+        typeof ClipboardItem !== "undefined"
+      ) {
+        try {
+          await navigator.clipboard.write([
+            new ClipboardItem({ [imageBlob.type]: imageBlob }),
+          ]);
+          copied = true;
+        } catch (error) {
+          clipboardError = error;
+          console.error("Failed to copy the BG Wrapped image:", error);
+        }
+      } else {
+        clipboardError = new Error("Image clipboard access is unavailable.");
+      }
+
+      if (navigator.share) {
+        const shareData = { files: [imageFile], title: "My BG Wrapped" };
+        const supportsFileSharing =
+          typeof navigator.canShare !== "function" ||
+          navigator.canShare(shareData);
+
+        if (supportsFileSharing) {
+          await navigator.share(shareData);
+        } else {
+          await navigator.share({
+            title: "My BG Wrapped",
+            text: "Check out my BG Wrapped!",
+            url: window.location.href,
+          });
+        }
+        shared = true;
+      }
+
+      if (!copied && !shared) {
+        throw clipboardError || new Error("Image sharing is unavailable.");
+      }
+
+      setShareFeedback(
+        copied && shared
+          ? "Copied & shared"
+          : copied
+            ? "Image copied"
+            : "Image shared"
+      );
+      window.setTimeout(() => setShareFeedback(""), 3000);
+    } catch (error) {
+      if (error.name === "AbortError" && copied) {
+        setShareFeedback("Image copied");
+        window.setTimeout(() => setShareFeedback(""), 3000);
+      } else {
+        console.error("Failed to share the BG Wrapped image:", error);
+        setShareFeedback(
+          copied ? "Image copied; sharing failed" : "Unable to share image"
+        );
+        window.setTimeout(() => setShareFeedback(""), 3000);
+      }
+    } finally {
+      setShareInProgress(false);
+    }
+  };
 
   const handleNext = () => {
     setCurrentCard((prev) => (prev < cards.length - 1 ? prev + 1 : prev));
@@ -256,8 +302,8 @@ function WrappedCards({ username, data }) {
                 type="button"
                 className="story-action-button share-action-button"
                 onClick={handleShare}
-                disabled={shareRequested}
-                title="Save 1920 by 1080 PNG"
+                disabled={shareInProgress}
+                title="Copy the image and open sharing options"
               >
                 <svg
                   width="24"
