@@ -251,48 +251,31 @@ function WrappedCards({ username, data }) {
                 <polyline points="15 18 9 12 15 6" />
               </svg>
             </button>
-            <button
-              type="button"
-              className="story-action-button share-action-button"
-              onClick={handleShare}
-              disabled={shareRequested}
-              title="Save 1920 by 1080 PNG"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
+            {currentCard === shareCardIndex && (
+              <button
+                type="button"
+                className="story-action-button share-action-button"
+                onClick={handleShare}
+                disabled={shareRequested}
+                title="Save 1920 by 1080 PNG"
               >
-                <circle cx="18" cy="5" r="3" />
-                <circle cx="6" cy="12" r="3" />
-                <circle cx="18" cy="19" r="3" />
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-              </svg>
-              <span aria-live="polite">{shareFeedback || "Share"}</span>
-            </button>
-            <button
-              type="button"
-              className="story-action-button"
-              onClick={handleToggleUI}
-              title="Hide UI"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-              <span>Hide UI</span>
-            </button>
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                </svg>
+                <span aria-live="polite">{shareFeedback || "Share"}</span>
+              </button>
+            )}
             <button
               type="button"
               className="nav-button nav-button-right"
