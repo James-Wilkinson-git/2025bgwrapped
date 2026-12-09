@@ -123,6 +123,74 @@
   animation: titleAppear 1s ease-out;
 }
 
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  margin-bottom: 0.5em;
+}
+
+.card-title-row .card-title {
+  margin: 0;
+}
+
+.ranking-info {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.ranking-info-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65em;
+  height: 1.65em;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: pointer;
+}
+
+.ranking-info-button svg {
+  width: 1em;
+  height: 1em;
+}
+
+.ranking-info-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.ranking-info-tooltip {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 0.65em);
+  right: 0;
+  width: min(290px, 75vw);
+  padding: 0.8em 1em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: #242238;
+  color: #fff;
+  font-size: 0.9em;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.ranking-info:hover .ranking-info-tooltip,
+.ranking-info:focus-within .ranking-info-tooltip {
+  opacity: 1;
+}
+
 @keyframes titleAppear {
   0% {
     opacity: 0;

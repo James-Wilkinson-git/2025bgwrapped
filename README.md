@@ -67,7 +67,7 @@ The key API routes are:
   - Fetches a user's 2026 BGG plays, paginates through the BoardGameGeek XML API, normalizes each play entry, stores it in MongoDB, and supports optional refetch and BGA exclusion.
 
 - GET /api/analytics/:username/most-played
-  - Aggregates play counts by game, computes top mechanics, categories, publishers, designers, and artists, and returns a structured payload ready for the wrapped experience.
+  - Aggregates play counts by game and computes top mechanics, categories, publishers, designers, and artists. Designer and artist rankings combine normalized distinct-game and play counts, with both counts shown on the cards.
 
 - GET /api/analytics/:username/stats
   - Summarizes total plays, unique games, monthly activity, weighted average game age, and other high-level metrics for the player profile.

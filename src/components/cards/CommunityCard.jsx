@@ -2,6 +2,7 @@ import React from "react";
 import "./Card.css";
 import CardFooter from "./CardFooter";
 import CardWatermark from "./CardWatermark";
+import RankingInfo from "./RankingInfo";
 
 function CommunityCard({ rankedGames }) {
   if (!rankedGames || rankedGames.length === 0) {
@@ -29,7 +30,14 @@ function CommunityCard({ rankedGames }) {
       <div className="card-content">
         <div className="card-header">
           <h2 className="year-label">2026 BG Wrapped</h2>
-          <h1 className="card-title">Global Stats</h1>
+          <div className="card-title-row">
+            <h1 className="card-title">Global Stats</h1>
+            <RankingInfo
+              label="Community games"
+              id="community-ranking-info"
+              description="Games from the wrapped year are ranked by ln(1 + total plays) * ln(1 + unique players). Ties favor more unique players, then more plays."
+            />
+          </div>
           <p className="username">Most Popular Games Across the Community</p>
         </div>
         <div className="games-showcase">
