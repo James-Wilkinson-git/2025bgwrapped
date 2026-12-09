@@ -3,7 +3,7 @@ import CardFooter from "./CardFooter";
 import RankedList from "./RankedList";
 
 function PublishersCard({ username, publishers }) {
-  const topPublishers = publishers.slice(0, 8);
+  const topPublishers = publishers.slice(0, 10);
 
   return (
     <div className="wrapped-card">

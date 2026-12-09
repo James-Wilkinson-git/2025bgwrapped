@@ -1,10 +1,4 @@
-function RankedList({
-  label,
-  items = [],
-  nameKey,
-  columns,
-  limit = 8,
-}) {
+function RankedList({ label, items = [], nameKey, columns, limit = 10 }) {
   const metricColumns = {
     gridTemplateColumns: `repeat(${columns.length}, minmax(4.4em, max-content))`,
   };

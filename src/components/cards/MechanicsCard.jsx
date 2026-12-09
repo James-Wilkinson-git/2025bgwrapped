@@ -3,7 +3,7 @@ import CardFooter from "./CardFooter";
 import RankedList from "./RankedList";
 
 function MechanicsCard({ username, mechanics }) {
-  const topMechanics = mechanics.slice(0, 8);
+  const topMechanics = mechanics.slice(0, 10);
 
   return (
     <div className="wrapped-card">

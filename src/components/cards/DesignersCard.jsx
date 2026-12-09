@@ -4,7 +4,7 @@ import RankingInfo from "./RankingInfo";
 import RankedList from "./RankedList";
 
 function DesignersCard({ username, designers }) {
-  const topDesigners = designers.slice(0, 8);
+  const topDesigners = designers.slice(0, 10);
 
   return (
     <div className="wrapped-card">
